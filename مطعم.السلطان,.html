@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو مطعم السلطان السوري - الطعم الفاخر</title>
+    
+    <!-- STYLESHEET AND FONTS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- TAILWIND CUSTOM CONFIGURATION -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sultanGreen: {
+                            light: '#f1fcf2',
+                            medium: '#2E7D32',
+                            dark: '#1B5E20',
+                            deep: '#0F3D13'
+                        },
+                        sultanYellow: {
+                            light: '#FEFCE8',
+                            gold: '#D4AF37',
+                            accent: '#F59E0B'
+                        },
+                        sultanDark: '#111827'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        royal: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7f9f6;
+            scroll-behavior: smooth;
+        }
+        /* Custom Scrollbar for elegant feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E7D32;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B5E20;
+        }
+        /* Premium Soft Background overlays */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(46, 125, 50, 0.08);
+        }
+    </style>
+</head>
+<body class="text-gray-800 selection:bg-sultanGreen-medium selection:text-white">
+
+    <!-- HERO HEADER SECTION -->
+    <header class="relative bg-sultanGreen-deep text-white overflow-hidden">
+        <!-- Absolute Background Overlay pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-8 md:py-14 text-center relative z-10 flex flex-col items-center">
+            <!-- Crown Royal Icon / Logo -->
+            <div class="w-24 h-24 bg-gradient-to-b from-sultanYellow-gold to-yellow-600 rounded-full flex items-center justify-center shadow-xl mb-4 border-2 border-white transform hover:scale-105 transition-transform duration-300">
+                <i class="fa-solid fa-crown text-white text-4xl filter drop-shadow-md"></i>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-900 tracking-wider text-sultanYellow-gold font-cairo mb-2 filter drop-shadow">
+                مطعم السلطان السوري
+            </h1>
+            <p class="text-sm md:text-lg text-sultanYellow-light font-light max-w-lg mx-auto border-b border-sultanYellow-gold/20 pb-3 mb-4">
+                الملوك الأصليون للشاورما السورية الفاخرة والفطائر والبيتزا الإيطالية والشرقية الغنية بالبهجة
+            </p>
+
+            <!-- Quick Contacts and branch tags -->
+            <div class="flex flex-wrap justify-center gap-3 text-xs md:text-sm">
+                <span class="bg-sultanGreen-dark/80 px-4 py-1.5 rounded-full border border-sultanYellow-gold/30 flex items-center gap-2">
+                    <i class="fa-solid fa-map-marker-alt text-sultanYellow-gold"></i> فرع السلطان السوري الرئيسي
+                </span>
+                <a href="tel:01147040428" class="bg-sultanYellow-gold hover:bg-yellow-600 text-sultanGreen-deep font-bold px-4 py-1.5 rounded-full transition-all duration-300 flex items-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-phone"></i> اتصل بنا: 01147040428
+                </a>
+                <span class="bg-sultanGreen-dark/80 px-4 py-1.5 rounded-full border border-sultanYellow-gold/30 flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-sultanYellow-gold"></i> 9:00 ص - 5:00 فجراً
+                </span>
+            </div>
+        </div>
+
+        <!-- Premium Wave Curve Transition -->
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#f7f9f6] to-transparent"></div>
+    </header>
+
+    <!-- NAVIGATION & QUICK SEARCH BAR -->
+    <div class="max-w-6xl mx-auto px-4 mt-6">
+        <div class="glass-panel rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+            <!-- Dynamic Navigation Shortcuts -->
+            <div class="flex flex-wrap gap-2 justify-center w-full md:w-auto">
+                <a href="#shawarma-sec" class="bg-sultanGreen-light hover:bg-sultanGreen-medium hover:text-white text-sultanGreen-dark text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200">
+                    🌯 شاورما وغربي ومقبلات
+                </a>
+                <a href="#pizza-sec" class="bg-sultanGreen-light hover:bg-sultanGreen-medium hover:text-white text-sultanGreen-dark text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200">
+                    🍕 البيتزا والفطير
+                </a>
+                <a href="#grill-sec" class="bg-sultanGreen-light hover:bg-sultanGreen-medium hover:text-white text-sultanGreen-dark text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200">
+                    🍗 المشويات والوجبات
+                </a>
+                <a href="#sweets-sec" class="bg-sultanGreen-light hover:bg-sultanGreen-medium hover:text-white text-sultanGreen-dark text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200">
+                    🧁 الحلو والكالزوني
+                </a>
+            </div>
+
+            <!-- Intelligent Live Search Input -->
+            <div class="relative w-full md:w-80">
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-sultanGreen-medium">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="searchInput" oninput="filterMenu()" placeholder="ابحث عن صنفك المفضل..." class="w-full pl-4 pr-10 py-2 bg-white border border-sultanGreen-medium/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-sultanGreen-medium text-sm transition-all shadow-inner">
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU WRAPPER CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- SECTION 1: SHAWARMA, WESTERN & APPETIZERS -->
+        <section id="shawarma-sec" class="mb-14 scroll-mt-6">
+            <!-- Appetizing background header for Shawarma Section -->
+            <div class="relative rounded-3xl h-48 md:h-64 overflow-hidden shadow-lg mb-8 flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 61, 19, 0.65), rgba(15, 61, 19, 0.75)), url('https://images.unsplash.com/photo-1561651823-34feb02250e4?q=80&w=1200&auto=format&fit=crop');">
+                <div class="text-center text-white px-4">
+                    <h2 class="text-3xl md:text-5xl font-900 mb-2 font-cairo text-sultanYellow-light">سندوتشات الشاورما والمأكولات الغربية</h2>
+                    <p class="text-xs md:text-base text-yellow-300 font-light">مكونات أصيلة وتتبيلة سورية فريدة على أصولها</p>
+                </div>
+            </div>
+
+            <!-- 1.1: Shawarma Section -->
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanGreen-medium pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🥖 سندوتش شاورما فراخ</h3>
+                    <p class="text-xs text-gray-500">متوفرة بعدة أحجام لتناسب رغبتك</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="shawarmaItems">
+                    <!-- Javascript will render Shawarma items here -->
+                </div>
+            </div>
+
+            <!-- 1.2: Western Sandwiches -->
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanYellow-gold pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🍔 السندوتشات الغربية</h3>
+                    <p class="text-xs text-gray-500">مذاق غربي مميز بخبز سوري طازج أو فينو فاخر</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="westernItems">
+                    <!-- Javascript will render Western items here -->
+                </div>
+            </div>
+
+            <!-- 1.3: Appetizers -->
+            <div>
+                <div class="border-r-4 border-sultanGreen-medium pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🍟 المقبلات والإضافات</h3>
+                    <p class="text-xs text-gray-500">المقبلات التي تكتمل بها لذة وجبتك</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="appetizerItems">
+                    <!-- Javascript will render appetizers here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: FATEER & PIZZA -->
+        <section id="pizza-sec" class="mb-14 scroll-mt-6">
+            <!-- Pizza background header -->
+            <div class="relative rounded-3xl h-48 md:h-64 overflow-hidden shadow-lg mb-8 flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 61, 19, 0.65), rgba(15, 61, 19, 0.75)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop');">
+                <div class="text-center text-white px-4">
+                    <h2 class="text-3xl md:text-5xl font-900 mb-2 font-cairo text-sultanYellow-light">البيتزا الإيطالية والشرقية والفطائر</h2>
+                    <p class="text-xs md:text-base text-yellow-300 font-light">عجينة هشة وساخنة مع أطنان من الموتزاريلا والحشوات الغنية</p>
+                </div>
+            </div>
+
+            <!-- 2.1: Fateer الاسكندراني -->
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanYellow-gold pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🥐 فطير حادق اسكندراني</h3>
+                    <p class="text-xs text-gray-500">دجاج / جبن / لحوم / أسماك مخبوزة بعناية فائقة</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="fateerItems">
+                    <!-- Javascript will render Fateer items here -->
+                </div>
+            </div>
+
+            <!-- 2.2: Pizza Italian -->
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanGreen-medium pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🍕 بيتزا إيطالي</h3>
+                    <p class="text-xs text-gray-500">أجبان فاخرة، لحوم شهية، خضار طازج، وسي فود</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pizzaItalianItems">
+                    <!-- Javascript will render Italian pizzas here -->
+                </div>
+            </div>
+
+            <!-- 2.3: Pizza Oriental -->
+            <div>
+                <div class="border-r-4 border-sultanYellow-gold pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🍕 بيتزا شرقي</h3>
+                    <p class="text-xs text-gray-500">البيتزا الشرقية بطبقات غنية ونكهات لا تقاوم</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pizzaOrientalItems">
+                    <!-- Javascript will render Oriental pizzas here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: GRILLS & MEALS -->
+        <section id="grill-sec" class="mb-14 scroll-mt-6">
+            <!-- Grilled Chicken background header -->
+            <div class="relative rounded-3xl h-48 md:h-64 overflow-hidden shadow-lg mb-8 flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 61, 19, 0.65), rgba(15, 61, 19, 0.75)), url('https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=1200&auto=format&fit=crop');">
+                <div class="text-center text-white px-4">
+                    <h2 class="text-3xl md:text-5xl font-900 mb-2 font-cairo text-sultanYellow-light">صواني ووجبات السلطان المشوية الفاخرة</h2>
+                    <p class="text-xs md:text-base text-yellow-300 font-light">تجمع العائلة والأصدقاء حول وجبات مشوية لذيذة وساخنة</p>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanGreen-medium pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🍗 صواني ووجبات السلطان المميزة</h3>
+                    <p class="text-xs text-gray-500">مصنوعة بشغف وتكفي جميع المناسبات والولائم الفخمة</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grillItems">
+                    <!-- Javascript will render grill items here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: SWEETS & CALZONE -->
+        <section id="sweets-sec" class="mb-14 scroll-mt-6">
+            <!-- Cupcake background header -->
+            <div class="relative rounded-3xl h-48 md:h-64 overflow-hidden shadow-lg mb-8 flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 61, 19, 0.65), rgba(15, 61, 19, 0.75)), url('https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=1200&auto=format&fit=crop');">
+                <div class="text-center text-white px-4">
+                    <h2 class="text-3xl md:text-5xl font-900 mb-2 font-cairo text-sultanYellow-light">قسم الحلو الفاخر والكالزوني الخفيف</h2>
+                    <p class="text-xs md:text-base text-yellow-300 font-light">الكالزوني الذهبي اللذيذ وحلويات تليق بنهاية وجبتك الملوكية</p>
+                </div>
+            </div>
+
+            <!-- 4.1: Calzone -->
+            <div class="mb-10">
+                <div class="border-r-4 border-sultanGreen-medium pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🫓 كالزوني (Calzone)</h3>
+                    <p class="text-xs text-gray-500">فطاير كالزوني مطوية ومحشوة بنكهات دافئة وشهية</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="calzoneItems">
+                    <!-- Javascript will render Calzone items here -->
+                </div>
+            </div>
+
+            <!-- 4.2: Desserts -->
+            <div>
+                <div class="border-r-4 border-sultanYellow-gold pr-3 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold text-sultanGreen-dark">🧁 الحلو والتحلية</h3>
+                    <p class="text-xs text-gray-500">كب كيك وحلويات تكتمل معها روعة الوجبة</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="sweetItems">
+                    <!-- Javascript will render Sweet/Cupcake items here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CUSTOMER REVIEWS -->
+        <section class="mt-16 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-sultanGreen-medium/10">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="text-2xl md:text-4xl font-900 text-sultanGreen-dark mb-2">تقييمات زبائن السلطان</h2>
+                <div class="w-16 h-1 bg-sultanYellow-gold mx-auto mb-3"></div>
+                <p class="text-xs md:text-sm text-gray-500">نفتخر بثقة عملائنا الكرام ونسعى دوماً لتقديم أعلى جودة في مصر</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review Card 1 -->
+                <div class="bg-sultanGreen-light p-6 rounded-2xl border border-sultanGreen-medium/5 relative">
+                    <span class="absolute top-4 left-4 text-3xl text-sultanGreen-medium/10"><i class="fa-solid fa-quote-left"></i></span>
+                    <div class="flex text-sultanYellow-accent mb-3 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-700 font-light leading-relaxed mb-4">
+                        "أفضل شاورما سوري أكلتها في حياتي، التتبيلة مظبوطة جداً والعيش طازة ومقرمش، والديلفري جه سريع جداً والأكل سخن بيغلي."
+                    </p>
+                    <div class="font-bold text-sultanGreen-dark text-sm">م. عمر الخطيب</div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-sultanGreen-light p-6 rounded-2xl border border-sultanGreen-medium/5 relative">
+                    <span class="absolute top-4 left-4 text-3xl text-sultanGreen-medium/10"><i class="fa-solid fa-quote-left"></i></span>
+                    <div class="flex text-sultanYellow-accent mb-3 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-700 font-light leading-relaxed mb-4">
+                        "الفطير الاسكندراني سوبر كرانشي حكاية تانية خالص! كمية الموتزاريلا والحشو جبارة بجد، هطلب من عندهم دايماً للبيت والعيلة."
+                    </p>
+                    <div class="font-bold text-sultanGreen-dark text-sm">أ. أسماء الشامي</div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-sultanGreen-light p-6 rounded-2xl border border-sultanGreen-medium/5 relative">
+                    <span class="absolute top-4 left-4 text-3xl text-sultanGreen-medium/10"><i class="fa-solid fa-quote-left"></i></span>
+                    <div class="flex text-sultanYellow-accent mb-3 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-700 font-light leading-relaxed mb-4">
+                        "مطعم محترم ومستوى الخدمة فاخر فعلاً. البوت الآلي على الموقع فكرته ممتازة وبيجاوب على الأسئلة علطول. أنصح بفرع السلطان السوري بشدة."
+                    </p>
+                    <div class="font-bold text-sultanGreen-dark text-sm">أ. خالد الجمل</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-sultanDark text-white pt-12 pb-6 border-t-4 border-sultanYellow-gold">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-right">
+            <div>
+                <h4 class="text-lg font-bold text-sultanYellow-gold mb-4">مطعم السلطان السوري</h4>
+                <p class="text-sm text-gray-400 font-light leading-relaxed">
+                    نقدم أشهى السندوتشات والوجبات السورية، الفطائر الإسكندرانية الفاخرة، والبيتزا بنوعيها الإيطالي والشرقي بمكونات طازجة 100% يومياً.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-sultanYellow-gold mb-4">مواعيد التوصيل والخدمة</h4>
+                <ul class="text-sm text-gray-400 font-light space-y-2">
+                    <li><i class="fa-solid fa-clock text-sultanYellow-gold ml-2"></i> مواعيد العمل: 9:00 صباحاً حتي 5:00 فجراً</li>
+                    <li><i class="fa-solid fa-truck text-sultanYellow-gold ml-2"></i> الديلفري يبدأ من: 1:00 ظهراً لجميع المناطق</li>
+                    <li><i class="fa-solid fa-phone text-sultanYellow-gold ml-2"></i> خدمة العملاء للتواصل الهاتفي: 01147040428</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-sultanYellow-gold mb-4">تواصل معنا الآن</h4>
+                <p class="text-sm text-gray-400 font-light mb-4">يمكنك الطلب مباشرة من خلال الضغط على أي صنف بالمنيو لتوجيهك تلقائياً للطلب الفوري عبر الواتساب.</p>
+                <div class="flex justify-center md:justify-start gap-3">
+                    <a href="tel:01147040428" class="w-10 h-10 bg-sultanGreen-medium hover:bg-sultanGreen-dark text-white rounded-full flex items-center justify-center transition-all duration-200"><i class="fa-solid fa-phone"></i></a>
+                    <a href="https://wa.me/201000575608" target="_blank" class="w-10 h-10 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center transition-all duration-200"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+            جميع الحقوق محفوظة لمطعم السلطان السوري &copy; 2026.
+        </div>
+    </footer>
+
+
+    <!-- INTERACTIVE ORDER PRE-ORDER MODAL (DYNAMICS) -->
+    <div id="orderModal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-[scaleUp_0.2s_ease-out]">
+            <div class="bg-sultanGreen-deep text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-sultanYellow-light flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping"></i> تأكيد اختيار طلبك
+                </h3>
+                <button onclick="closeOrderModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <!-- Item title & Info -->
+                <div class="mb-4">
+                    <h4 id="modalItemName" class="text-xl font-bold text-sultanGreen-dark mb-1">اسم الصنف</h4>
+                    <p id="modalItemDesc" class="text-xs text-gray-500">تفاصيل الحشو أو المكونات</p>
+                </div>
+
+                <!-- Sizes & Price Options -->
+                <div class="mb-5" id="modalOptionsSection">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">اختر الحجم / النوع:</label>
+                    <div class="space-y-2" id="modalPricesList">
+                        <!-- Render prices as selectable radio buttons -->
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="mb-5 flex items-center justify-between bg-sultanGreen-light p-3 rounded-xl border border-sultanGreen-medium/10">
+                    <span class="text-sm font-bold text-sultanGreen-dark">الكمية المطلوبة:</span>
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeQty(-1)" class="w-8 h-8 rounded-full bg-white border border-sultanGreen-medium/20 flex items-center justify-center font-bold text-sultanGreen-medium hover:bg-sultanGreen-medium hover:text-white transition-all">-</button>
+                        <span id="modalQty" class="text-base font-bold text-sultanGreen-dark">1</span>
+                        <button onclick="changeQty(1)" class="w-8 h-8 rounded-full bg-white border border-sultanGreen-medium/20 flex items-center justify-center font-bold text-sultanGreen-medium hover:bg-sultanGreen-medium hover:text-white transition-all">+</button>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">أية إضافات أو ملاحظات خاصة؟ (اختياري)</label>
+                    <textarea id="modalNotes" placeholder="مثال: زيادة تومية، بدون مخلل، إلخ..." class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sultanGreen-medium min-h-[60px]"></textarea>
+                </div>
+
+                <!-- CTA Submit Button -->
+                <button onclick="sendOrderToWhatsApp()" class="w-full bg-sultanGreen-medium hover:bg-sultanGreen-dark text-white font-bold py-3.5 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> إرسال الطلب عبر الواتساب الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FLOATING CHAT BOT WIDGET -->
+    <div class="fixed bottom-6 left-6 z-40">
+        <!-- Floating Toggle Icon -->
+        <button onclick="toggleChatBot()" class="w-14 h-14 bg-sultanGreen-medium hover:bg-sultanGreen-dark text-white rounded-full flex items-center justify-center shadow-2xl border-2 border-sultanYellow-gold transform hover:scale-110 active:scale-95 transition-all duration-300 relative">
+            <i class="fa-solid fa-comments text-xl"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-[9px] text-white font-bold animate-bounce">1</span>
+        </button>
+
+        <!-- Chat Container Box -->
+        <div id="chatBotBox" class="absolute bottom-16 left-0 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-sultanGreen-medium/15 overflow-hidden flex flex-col hidden max-h-[460px] h-[460px]">
+            <!-- Header -->
+            <div class="bg-sultanGreen-deep text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-sultanYellow-gold flex items-center justify-center"><i class="fa-solid fa-crown text-sm"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xs text-sultanYellow-light">مساعد السلطان السوري الذكي</h4>
+                        <span class="text-[9px] text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> نشط الآن للرد عليك</span>
+                    </div>
+                </div>
+                <button onclick="toggleChatBot()" class="text-white/70 hover:text-white"><i class="fa-solid fa-times"></i></button>
+            </div>
+
+            <!-- Messages Stream Area -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-gray-50 flex flex-col">
+                <!-- Welcome Bot Msg -->
+                <div class="bg-sultanGreen-light text-sultanGreen-dark border border-sultanGreen-medium/5 p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed max-w-[85%] self-start">
+                    مرحباً بك يا غالي في فرع السلطان السوري! 👑 تفضل باختيار أي سؤال وسأجيبك فوراً بكل سرور:
+                </div>
+            </div>
+
+            <!-- Pre-Defined FAQ Clickable Buttons -->
+            <div class="p-3 bg-white border-t border-gray-100 flex flex-col gap-1.5">
+                <button onclick="triggerChatAnswer(1)" class="w-full text-right text-[11px] font-semibold bg-sultanGreen-light/40 hover:bg-sultanGreen-light text-sultanGreen-dark p-2 rounded-lg border border-sultanGreen-medium/5 transition-all">
+                    ⏰ ما هي مواعيد العمل وبدء الديلفري؟
+                </button>
+                <button onclick="triggerChatAnswer(2)" class="w-full text-right text-[11px] font-semibold bg-sultanGreen-light/40 hover:bg-sultanGreen-light text-sultanGreen-dark p-2 rounded-lg border border-sultanGreen-medium/5 transition-all">
+                    📞 ما هي أرقام التواصل الهاتفي والدليفري؟
+                </button>
+                <button onclick="triggerChatAnswer(3)" class="w-full text-right text-[11px] font-semibold bg-sultanGreen-light/40 hover:bg-sultanGreen-light text-sultanGreen-dark p-2 rounded-lg border border-sultanGreen-medium/5 transition-all">
+                    🌯 ما هو طبق أو سندوتش الشاورما المميز لديكم؟
+                </button>
+                <button onclick="triggerChatAnswer(4)" class="w-full text-right text-[11px] font-semibold bg-sultanGreen-light/40 hover:bg-sultanGreen-light text-sultanGreen-dark p-2 rounded-lg border border-sultanGreen-medium/5 transition-all">
+                    📍 هل توفرون خدمة التوصيل لجميع المناطق؟
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT APP LOGIC & DATASET -->
+    <script>
+        // Full database list matching exactly user request items
+        const menuData = {
+            shawarma: [
+                { id: "sh1", name: "شاورما فراخ سوري", desc: "شاورما فراخ طازجة تتبيلة سورية بفرن طازج وبطاطس متميزة وسلطة تومية", prices: { "وسط": 70, "كبير": 90, "فرنساوي": 100 } },
+                { id: "sh2", name: "شاورما فراخ بطاطس", desc: "قطع شاورما مع أصابع البطاطس المقرمشة بالثومية اللذيذة", prices: { "وسط": 80, "كبير": 100, "فرنساوي": 110 } },
+                { id: "sh3", name: "شاورما فراخ بالجبنه", desc: "خلطة شاورما الدجاج الفريدة مغطاة بجبنة الموتزاريلا والجبنة السايحة", prices: { "وسط": 80, "كبير": 100, "فرنساوي": 110 } },
+                { id: "sh4", name: "شاورما فراخ حلبي (كبيبة)", desc: "شاورما دجاج بخلطة حلبية حارة متميزة مع الكبيبة المقرمشة الشهية", prices: { "وسط": 85, "كبير": 105, "فرنساوي": 115 } },
+                { id: "sh5", name: "شاورما السلطان", desc: "الوجبة الخاصة والأكثر طلباً من شاورما الفراخ بالخلطة السرية الفاخرة", prices: { "كبير": 100 } }
+            ],
+            western: [
+                { id: "w1", name: "سندوتش شيش طاووق", desc: "مكعبات شيش طاووق مشوية متبلة بالبهارات السورية والخلطة الخاصة", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w2", name: "سندوتش فاهيتا", desc: "دجاج متبل مع الفلفل الألوان والبصل المشوي والجبنة", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w3", name: "سندوتش بانيه", desc: "قطع بانيه مقرمشة محضرة طازجة بصلصات ممتازة وخضار", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w4", name: "سندوتش هوت دوج", desc: "سجق هوت دوج متبل لذيذ مع مخلل وصوصات خفيفة", prices: { "سوري": 50, "فينو": 60 } },
+                { id: "w5", name: "سندوتش كرسبي", desc: "قطع دجاج كرسبي سوبر مقرمش مع الكولوسلو والجبنة", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w6", name: "سندوتش ستربس", desc: "قطع ستربس حارة متبلة لذيذة بخبز سوري شهي أو فينو", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w7", name: "سندوتش هوت دوج مكسيكانو", desc: "سندوتش هوت دوج بالخلطة المكسيكية الحارة اللذيذة والجبن", prices: { "سوري": 55, "فينو": 65 } },
+                { id: "w8", name: "سندوتش زينجر", desc: "دجاج زينجر سوبر سبايسي مقرمش ومغلف بخلطات فريدة", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w9", name: "سندوتش كبده اسكندرانى", desc: "كبدة بالثوم والفلفل الحار والليمون على الطريقة الإسكندرانية الأصيلة", prices: { "سوري": 30, "فينو": 35 } },
+                { id: "w10", name: "سندوتش كبيبه", desc: "كبيبة مقرمشة متبلة بالبهارات الشرقية اللذيذة", prices: { "سوري": 60, "فينو": 70 } },
+                { id: "w11", name: "سندوتش كفته", desc: "كفتة بلدي مشوية متبلة بالبصل والقدونس بصلصة شهية", prices: { "سوري": 70, "فينو": 80 } },
+                { id: "w12", name: "سندوتش بطاطس سوري", desc: "بطاطس محمرة مع الثومية المميزة والمخلل والكاتشب في خبز سوري", prices: { "سوري": 30, "فينو": 35 } },
+                { id: "w13", name: "برجر جامبو سادة", desc: "برجر بقري جامبو غني مجهز بالتتبيلة ومقرمشات فاخرة", prices: { "فينو": 50 } },
+                { id: "w14", name: "برجر جامبو بيض", desc: "برجر بقري جامبو مضاف إليه بيضة مقلية شهية وخضار طازج", prices: { "فينو": 60 } },
+                { id: "w15", name: "برجر جامبو جبنه", desc: "برجر جامبو غارق بجبنة شيدر غنية ومذابة تذوب بالفم", prices: { "فينو": 60 } },
+                { id: "w16", name: "برجر جامبو ميكس", desc: "ميكس برجر جامبو مع جبنة شيدر غنية وحشو إضافي رائع", prices: { "فينو": 70 } }
+            ],
+            appetizers: [
+                { id: "ap1", name: "أرز بسمتي فاخر", desc: "أرز بسمتي سوري مطبوخ بخلطة بهارات ممتازة مع المكسرات", prices: { "العادي": 30 } },
+                { id: "ap2", name: "أرز بسمتي بالكبده", desc: "أرز بسمتي شهي مضاف إليه كبدة إسكندراني متبلة غنية بالنكهات", prices: { "العادي": 70 } },
+                { id: "ap3", name: "باكت بطاطس مقلية", desc: "أصابع بطاطس ذهبية ومقرمشة ومتبلة خفيفة", prices: { "العادي": 30 } },
+                { id: "ap4", name: "سلطة كولوسلو", desc: "سلطة كولوسلو غنية ومحضرة طازجة بالكرنب والجزر والمايونيز والمايونيز السوري", prices: { "العادي": 30 } },
+                { id: "ap5", name: "توميه السلطان", desc: "ثومية مجهزة خصيصاً في فرع السلطان السوري بنعومتها المعهودة", prices: { "صغير": 10, "كبير": 25 } },
+                { id: "ap6", name: "طحينه غنية", desc: "طحينة بيضاء شهية مجهزة بنكهات وخل متميز", prices: { "صغير": 10, "كبير": 25 } },
+                { id: "ap7", name: "مخلل مشكل", desc: "مخللات سورية طازجة مقرمشة ومتبلة بملوحة مثالية", prices: { "العادي": 10 } },
+                { id: "ap8", name: "عيش سوري طازج", desc: "رغيف خبز سوري طازج مخبوز في نفس اليوم", prices: { "رغيف": 3 } },
+                { id: "ap9", name: "سلطة خضراء شهية", desc: "سلطة مكونة من خضروات طازجة مفرومة بنضارتها الكاملة", prices: { "العادي": 10 } },
+                { id: "ap10", name: "إضافة جبنة موتزاريلا سايحة", desc: "إضافة جبنة غنية لطلبك لإعطاء طابع ملوكي شهي", prices: { "طلب": 10 } },
+                { id: "ap11", name: "إضافة بطاطس مقلية", desc: "بطاطس إضافية لطبقك المفضل", prices: { "طلب": 10 } },
+                { id: "ap12", name: "طبق كبيبه (2 قطعه)", desc: "كبيبة مقرمشة ومحشوة بلحم مفروم وصنوبر وبهارات ممتازة", prices: { "العادي": 50 } }
+            ],
+            fateer: [
+                { id: "f1", name: "سوبر كرانشى اسكندراني", desc: "حشوة مقرمشة غنية (استربس + كرسبي + موتزاريلا + خضروات)", prices: { "صغير": 120, "وسط": 155, "كبير": 185 } },
+                { id: "f2", name: "فطير فراخ شهية", desc: "دجاج متبل + جبنة موتزاريلا غنية + خضروات طازجة", prices: { "صغير": 120, "وسط": 150, "كبير": 180 } },
+                { id: "f3", name: "فطير شاورما فراخ سوري", desc: "شاورما فراخ سوري غنية بالبهجة + موتزاريلا + خضروات", prices: { "صغير": 125, "وسط": 165, "كبير": 190 } },
+                { id: "f4", name: "فطير ميكس فراخ", desc: "كرسبي + فراخ متبلة + استربس + موتزاريلا + خضروات", prices: { "صغير": 130, "وسط": 170, "كبير": 199 } },
+                { id: "f5", name: "فطير شيش طاووق اسكندراني", desc: "قطع شيش متبلة شهية + موتزاريلا + خضروات طازجة", prices: { "صغير": 115, "وسط": 145, "كبير": 175 } },
+                { id: "f6", name: "فطير جبنة رومى", desc: "رومي غني مع جبن موتزاريلا وخضروات طازجة مخبوزة بعناية", prices: { "صغير": 85, "وسط": 100, "كبير": 125 } },
+                { id: "f7", name: "فطير جبنة موتزاريلا", desc: "طوفان من الموتزاريلا الطازجة مع خضروات شهية", prices: { "صغير": 95, "وسط": 115, "كبير": 140 } },
+                { id: "f8", name: "فطير جبنة كيرى", desc: "جبن كيري دسم ومميز + موتزاريلا + خضروات طازجة", prices: { "صغير": 125, "وسط": 165, "كبير": 190 } },
+                { id: "f9", name: "فطير مشكل جبن", desc: "رومي + شيدر + كيري + موتزاريلا + خضروات مشكلة", prices: { "صغير": 120, "وسط": 165, "كبير": 195 } },
+                { id: "f10", name: "فطير سجق اسكندرانى", desc: "سجق اسكندراني متبل + موتزاريلا + خضروات طازجة وشهية", prices: { "صغير": 105, "وسط": 130, "كبير": 155 } },
+                { id: "f11", name: "فطير بسطرمة فاخر", desc: "بسطرمة ممتازة ذات نكهة غنية + موتزاريلا + خضروات طازجة", prices: { "صغير": 125, "وسط": 160, "كبير": 195 } },
+                { id: "f12", name: "فطير لحمة مفرومة متبلة", desc: "لحم مفروم طازج ومبهر + موتزاريلا + خضروات", prices: { "صغير": 110, "وسط": 135, "كبير": 170 } },
+                { id: "f13", name: "فطير شاورما لحمة", desc: "شاورما لحمة غنية بالتوابل السورية + موتزاريلا + خضروات", prices: { "صغير": 120, "وسط": 150, "كبير": 190 } },
+                { id: "f14", name: "فطير السلطان الخاص جداً", desc: "لحم + سجق بلدي + بسطرمة + سوسيس + موتزاريلا + خضروات", prices: { "صغير": 135, "وسط": 165, "كبير": 199 } },
+                { id: "f15", name: "فطير اسبيشيال السلطان", desc: "سجق + بسطرمة بلدي + كيري دسم + موتزاريلا + خضروات طازجة", prices: { "صغير": 135, "وسط": 175, "كبير": 225 } },
+                { id: "f16", name: "فطير هوت دوج مكسيكى", desc: "هوت دوج مكسيكي رائع + موتزاريلا + خضروات حارة خفيفة", prices: { "صغير": 90, "وسط": 105, "كبير": 130 } },
+                { id: "f17", name: "فطير سوبر سوبريم متميز", desc: "مشروم + سلامى بقري + لحم + كيرى + موتزاريلا + خضروات", prices: { "صغير": 130, "وسط": 155, "كبير": 185 } },
+                { id: "f18", name: "فطير بسطرمة كيرى غني", desc: "بسطرمة فاخرة + كيري دسم + موتزاريلا + خضروات طازجة", prices: { "صغير": 145, "وسط": 170, "كبير": 205 } },
+                { id: "f19", name: "فطير سجق بلدى", desc: "سجق بلدي مجهز يومياً مضاف له الجبنة الموتزاريلا والخضار", prices: { "صغير": 115, "وسط": 140, "كبير": 180 } },
+                { id: "f20", name: "فطير كريانا سجق دسم", desc: "سجق بلدي متبل + كيري غني + موتزاريلا + خضروات مشكلة", prices: { "صغير": 135, "وسط": 170, "كبير": 205 } },
+                { id: "f21", name: "فطير سلامى بقرى فخم", desc: "سلامي بقري مجفف مميز + موتزاريلا + خضروات طازجة", prices: { "صغير": 100, "وسط": 120, "كبير": 140 } },
+                { id: "f22", name: "فطير تركى مدخن", desc: "سموك تركي غني مدخن + موتزاريلا + خضروات طازجة", prices: { "صغير": 100, "وسط": 120, "كبير": 140 } },
+                { id: "f23", name: "فطير مشروم صحي", desc: "مشروم طازج + موتزاريلا + خضروات طازجة ومقرمشة", prices: { "صغير": 100, "وسط": 120, "كبير": 155 } },
+                { id: "f24", name: "فطير جمبرى طازج", desc: "جمبري طازج صغير منتقى بعناية + موتزاريلا + خضروات", prices: { "وسط": 215, "كبير": 255 } },
+                { id: "f25", name: "فطير تونة غنية", desc: "تونة فاخرة مجهزة بخل ومخللات + موتزاريلا + خضروات طازجة", prices: { "صغير": 105, "وسط": 145, "كبير": 175 } },
+                { id: "f26", name: "فطير سى فود ملوكي", desc: "جمبرى + سبيط + كابوريا + مشروم + موتزاريلا + خضروات", prices: { "وسط": 225, "كبير": 265 } }
+            ],
+            pizzaItalian: [
+                { id: "p1", name: "بيتزا مارجريتا إيطالي", desc: "صوص طماطم إيطالي بالأعشاب + موتزاريلا وفيرة", prices: { "صغير": 105, "وسط": 120, "كبير": 140 } },
+                { id: "p2", name: "بيتزا مشكل جبن فاخرة", desc: "موتزاريلا + رومى + شيدر + كيرى دسم + خضروات طازجة", prices: { "صغير": 135, "وسط": 160, "كبير": 195 } },
+                { id: "p3", name: "بيتزا خضروات إيطالية", desc: "صوص طماطم + موتزاريلا + خضروات مشكلة فريش", prices: { "صغير": 110, "وسط": 125, "كبير": 150 } },
+                { id: "p4", name: "بيتزا هوت دوج مكسيكي", desc: "هوت دوج متبل + موتزاريلا + خضروات بصلصة حارة", prices: { "صغير": 105, "وسط": 120, "كبير": 145 } },
+                { id: "p5", name: "بيتزا سجق اسكندراني", desc: "سجق محضر بالطريقة الإسكندرانية مفروم مع توم وموتزاريلا", prices: { "صغير": 115, "وسط": 135, "كبير": 155 } },
+                { id: "p6", name: "بيتزا لحمة مفرومة متبلة", desc: "لحم مفروم غني بالبهجة والسمن وموتزاريلا وخضروات", prices: { "صغير": 115, "وسط": 140, "كبير": 170 } },
+                { id: "p7", name: "بيتزا سلامي بقري شهية", desc: "شرائح سلامي بقري غنية مع موتزاريلا وخضروات طازجة", prices: { "صغير": 105, "وسط": 135, "كبير": 160 } },
+                { id: "p8", name: "بيتزا سوبر سوبريم ملوكية", desc: "بسطرمة بلدي + سلامى + مشروم + موتزاريلا + خضروات", prices: { "صغير": 125, "وسط": 155, "كبير": 185 } },
+                { id: "p9", name: "بيتزا تركي مدخن متميز", desc: "شرائح سموك تركي + موتزاريلا غنية + خضروات طازجة", prices: { "صغير": 105, "وسط": 135, "كبير": 160 } },
+                { id: "p10", name: "بيتزا شاورما لحمة", desc: "شاورما لحمة محضرة طازجة بالبهارات والخل والأعشاب", prices: { "صغير": 135, "وسط": 170, "كبير": 205 } },
+                { id: "p11", name: "بيتزا بسطرمة ممتازة", desc: "بسطرمة ممتازة غنية بالثوم مع موتزاريلا وخضروات", prices: { "صغير": 125, "وسط": 150, "كبير": 190 } },
+                { id: "p12", name: "بيتزا لحوم السلطان الخاصة", desc: "بسطرمة + سوسيس + لحم + سجق بلدي + موتزاريلا + خضروات", prices: { "صغير": 140, "وسط": 175, "كبير": 210 } },
+                { id: "p13", name: "بيتزا سجق بلدى", desc: "سجق بلدي شهي ومميز وخضار فريش وغطاء موتزاريلا عريض", prices: { "صغير": 115, "وسط": 145, "كبير": 170 } },
+                { id: "p14", name: "بيتزا فراخ متبلة", desc: "شرائح دجاج طازجة مشوية + موتزاريلا + خضروات طازجة", prices: { "صغير": 120, "وسط": 150, "كبير": 180 } },
+                { id: "p15", name: "بيتزا كرسبي كرانشي سوبر", desc: "كرسبي + استربس دجاج + سلامي + موتزاريلا + خضروات مقرمشة", prices: { "صغير": 145, "وسط": 170, "كبير": 205 } },
+                { id: "p16", name: "بيتزا استربس حارة", desc: "قطع استربس دجاج حار متبل ومقرمش وموتزاريلا", prices: { "صغير": 125, "وسط": 150, "كبير": 180 } },
+                { id: "p17", name: "بيتزا ميكس فراخ خارق", desc: "فراخ مشوية + كرسبي + استربس + موتزاريلا + خضروات", prices: { "صغير": 150, "وسط": 185, "كبير": 220 } },
+                { id: "p18", name: "بيتزا فراخ باربيكيو", desc: "دجاج متبل + صوص باربيكيو غني + موتزاريلا + خضروات طازجة", prices: { "صغير": 125, "وسط": 155, "كبير": 185 } },
+                { id: "p19", name: "بيتزا فراخ سوري", desc: "شاورما دجاج سوري + موتزاريلا + خضروات طازجة بصلصة السلطان", prices: { "صغير": 130, "وسط": 165, "كبير": 199 } },
+                { id: "p20", name: "بيتزا كرسبي ذهبي", desc: "قطع كرسبي دجاج متبلة بالبهارات والخل وزيت زيتون مع موتزاريلا وخضار", prices: { "صغير": 110, "وسط": 135, "كبير": 170 } },
+                { id: "p21", name: "بيتزا تشيكن رانش", desc: "دجاج طازج متبل + صوص رانش دسم + موتزاريلا + خضروات", prices: { "صغير": 125, "وسط": 155, "كبير": 185 } },
+                { id: "p22", name: "بيتزا شيش طاووق", desc: "قطع شيش متبلة ومشوية + موتزاريلا + خضروات طازجة", prices: { "صغير": 110, "وسط": 140, "كبير": 170 } },
+                { id: "p23", name: "بيتزا مشروم صحي", desc: "مشروم طازج + موتزاريلا + خضروات طازجة ومنوعة", prices: { "صغير": 100, "وسط": 120, "كبير": 145 } },
+                { id: "p24", name: "بيتزا تونة شهية", desc: "قطع تونة فاخرة مع بصل وزيتون وفلفل أخضر وموتزاريلا", prices: { "صغير": 115, "وسط": 155, "كبير": 185 } },
+                { id: "p25", name: "بيتزا جمبرى بحري", desc: "جمبري طازج مطبوخ بنكهة بحرية متميزة وموتزاريلا وخضار", prices: { "صغير": 160, "وسط": 215, "كبير": 250 } },
+                { id: "p26", name: "بيتزا سى فود ملكية", desc: "جمبرى + سبيط + كابوريا + مشروم + موتزاريلا + خضروات غنية", prices: { "صغير": 180, "وسط": 220, "كبير": 260 } }
+            ],
+            pizzaOriental: [
+                { id: "po1", name: "بيتزا شرقي جبنة رومي", desc: "جبنة رومي مبشورة غنية بطبقات العجين الشرقي اللذيذ والخضروات", prices: { "صغير": 90, "وسط": 105, "كبير": 130 } },
+                { id: "po2", name: "بيتزا شرقي موتزاريلا", desc: "جبنة موتزاريلا مطاطية غنية مع خضار وتوابل عطرية متميزة", prices: { "صغير": 100, "وسط": 120, "كبير": 145 } },
+                { id: "po3", name: "بيتزا شرقي جبنة كيري", desc: "مكعبات جبنة كيري غنية بالدسم والروعة وموتزاريلا وخضار", prices: { "صغير": 130, "وسط": 170, "كبير": 195 } },
+                { id: "po4", name: "بيتزا شرقي مشكل جبن", desc: "رومي + شيدر + كيري + موتزاريلا + خضروات متنوعة غنية", prices: { "صغير": 125, "وسط": 170, "كبير": 199 } },
+                { id: "po5", name: "بيتزا شرقي لحمة مفرومة", desc: "لحم مفروم بلدي متبل + موتزاريلا + خضار بصلصة شرقية", prices: { "صغير": 115, "وسط": 140, "كبير": 175 } },
+                { id: "po6", name: "بيتزا شرقي سجق اسكندراني", desc: "سجق مفروم حار بالبصل والتوم + موتزاريلا + خضروات", prices: { "صغير": 110, "وسط": 135, "كبير": 160 } },
+                { id: "po7", name: "بيتزا شرقي بلوبيف فاخر", desc: "بلوبيف ممتاز محضر بنكهة لذيذة + موتزاريلا + خضروات طازجة", prices: { "صغير": 125, "وسط": 145, "كبير": 180 } },
+                { id: "po8", name: "بيتزا شرقي سلامي بقري", desc: "شرائح سلامي غنية النكهة + موتزاريلا + خضروات متنوعة", prices: { "صغير": 105, "وسط": 125, "كبير": 145 } },
+                { id: "po9", name: "بيتزا شرقي سوبر سوبريم", desc: "سلامي بقري + مشروم طازج + لحم مفروم + موتزاريلا + خضار", prices: { "صغير": 135, "وسط": 160, "كبير": 190 } },
+                { id: "po10", name: "بيتزا شرقي شاورما لحمة", desc: "شاورما لحمة مجهزة بالتوابل والخل السوري الفاخر مع جبن وخضار", prices: { "صغير": 125, "وسط": 155, "كبير": 195 } },
+                { id: "po11", name: "بيتزا شرقي بسطرمة ممتازة", desc: "بسطرمة فخمة بالثوم والملح + موتزاريلا وخضار بالعجين الشرقي", prices: { "صغير": 130, "وسط": 165, "كبير": 199 } },
+                { id: "po12", name: "بيتزا شرقي هوت دوج مكسيكي", desc: "هوت دوج بالخلطة المكسيكية الحارة وموتزاريلا وخضار", prices: { "صغير": 95, "وسط": 110, "كبير": 130 } },
+                { id: "po13", name: "بيتزا شرقي السلطان الخارقة", desc: "لحم + سجق بلدي + بسطرمة + سوسيس + موتزاريلا + خضروات", prices: { "صغير": 140, "وسط": 170, "كبير": 205 } },
+                { id: "po14", name: "بيتزا شرقي بسطرمة كيري", desc: "بسطرمة ممتازة + جبنة كيري دسمة + موتزاريلا وخضار", prices: { "صغير": 150, "وسط": 175, "كبير": 210 } },
+                { id: "po15", name: "بيتزا شرقي اسبيشيال", desc: "سجق بلدي دسم + كيري دسم + موتزاريلا مطاطية + خضار", prices: { "صغير": 140, "وسط": 180, "كبير": 230 } },
+                { id: "po16", name: "بيتزا شرقي سجق بلدي متميز", desc: "سجق بلدي غني بالنكهة + موتزاريلا + خضروات طازجة", prices: { "صغير": 120, "وسط": 145, "كبير": 185 } },
+                { id: "po17", name: "بيتزا شرقي كريانا سجق دسم", desc: "سجق بلدي متبل + كيري دسم + موتزاريلا + خضار مشكل", prices: { "صغير": 140, "وسط": 175, "كبير": 210 } },
+                { id: "po18", name: "بيتزا شرقي فراخ متبلة", desc: "دجاج متبل مشوي + موتزاريلا + خضار منوع", prices: { "صغير": 125, "وسط": 155, "كبير": 185 } },
+                { id: "po19", name: "بيتزا شرقي شاورما فراخ سوري", desc: "شاورما دجاج بخلطة سورية + موتزاريلا + خضروات طازجة", prices: { "صغير": 130, "وسط": 170, "كبير": 199 } },
+                { id: "po20", name: "بيتزا شرقي سوبر كرانشى", desc: "دجاج كرسبي + استربس مقرمش حار + موتزاريلا + خضروات", prices: { "صغير": 125, "وسط": 160, "كبير": 190 } },
+                { id: "po21", name: "بيتزا شرقي مشكل فراخ", desc: "استربس حار + كرسبي ذهبي + دجاج فريش + موتزاريلا وخضروات", prices: { "صغير": 135, "وسط": 175, "كبير": 205 } },
+                { id: "po22", name: "بيتزا شرقي شيش طاووق", desc: "شيش متبل مشوي + موتزاريلا + خضروات طازجة", prices: { "صغير": 120, "وسط": 150, "كبير": 180 } },
+                { id: "po23", name: "بيتزا شرقي فاهيتا دجاج", desc: "دجاج فاهيتا متبل ومشروم + موتزاريلا غنية وخضار", prices: { "صغير": 130, "وسط": 165, "كبير": 195 } },
+                { id: "po24", name: "بيتزا شرقي مشروم", desc: "مشروم طازج + موتزاريلا + خضار منوع بالفرن الشرقي", prices: { "صغير": 105, "وسط": 125, "كبير": 160 } },
+                { id: "po25", name: "بيتزا شرقي تونة فاخرة", desc: "تونة فاخرة بالزيتون والفلفل + موتزاريلا + خضار فريش", prices: { "صغير": 110, "وسط": 150, "كبير": 180 } },
+                { id: "po26", name: "بيتزا شرقي جمبري", desc: "قطع جمبري بلدي صغير + موتزاريلا غنية + خضروات طازجة", prices: { "وسط": 220, "كبير": 260 } },
+                { id: "po27", name: "بيتزا شرقي سى فود ملكي", desc: "جمبرى + سبيط + كابوريا + مشروم + موتزاريلا + خضار", prices: { "وسط": 230, "كبير": 270 } }
+            ],
+            grills: [
+                { id: "gr1", name: "صنية السلطان الفاخرة", desc: "الصنية الكبرى ممتلئة بأشهى المشويات المتنوعة واللحوم والكفتة والدجاج والأرز البسمتي والمقبلات والصلصات السورية الفاخرة", prices: { "صينية ملوكية": 600 } }
+            ],
+            calzone: [
+                { id: "cz1", name: "كالزوني لحم", desc: "لحم بقري مفروم متبل بالبهارات الشرقية المطوية بعجين ذهبي بالفرن", prices: { "العادي": 100 } },
+                { id: "cz2", name: "كالزوني سجق", desc: "سجق بلدي مفروم متبل مع جبنة فريش وخضروات", prices: { "العادي": 100 } },
+                { id: "cz3", name: "كالزوني سوسيس", desc: "قطع سوسيس لذيذة مخبوزة بعجينة مقرمشة من الخارج وهشة من الداخل", prices: { "العادي": 90 } },
+                { id: "cz4", name: "كالزوني سجق كيري", desc: "سجق بلدي متبل مع جبنة كيري دسمة تذوب في الفم بمذاق رائع", prices: { "العادي": 125 } },
+                { id: "cz5", name: "كالزوني مشكل جبن", desc: "ميكس رائع من الجبن السويسري والكيري والشيدر والموتزاريلا اللذيذة", prices: { "العادي": 110 } },
+                { id: "cz6", name: "كالزوني فراخ متبل", desc: "شرائح دجاج طازجة متبلة بالثوم والبهارات مغطاة بجبن ومخبوزة", prices: { "العادي": 110 } }
+            ],
+            sweets: [
+                { id: "sw1", name: "كب كيك السلطان الفاخر", desc: "قطع كب كيك فريش غنية بالكريمة المخفوقة بنكهات الفراولة والشوكولاتة والڤانيليا اللذيذة", prices: { "الحبة": 25 } },
+                { id: "sw2", name: "طبق حلويات سورية مشكل", desc: "بقلاوة وكنافة نابلسية بالجبنة السايحة والمكسرات الفاخرة على أصولها السورية", prices: { "الوسط": 80, "الكبير": 140 } }
+            ]
+        };
+
+        // Render functions
+        function renderItems(containerId, itemsList) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            
+            itemsList.forEach(item => {
+                // Construct prices text
+                let pricesHtml = "";
+                for (const [size, value] of Object.entries(item.prices)) {
+                    pricesHtml += `
+                        <span class="bg-sultanGreen-light text-sultanGreen-dark text-[11px] font-bold px-2 py-1 rounded border border-sultanGreen-medium/10">
+                            ${size}: ${value} ج.م
+                        </span>
+                    `;
+                }
+
+                const itemCard = document.createElement("div");
+                itemCard.className = "bg-white rounded-2xl p-5 shadow-sm border border-sultanGreen-medium/5 hover:border-sultanYellow-gold/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between item-card-node";
+                itemCard.setAttribute("data-name", item.name);
+                itemCard.setAttribute("data-desc", item.desc);
+
+                itemCard.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h4 class="font-bold text-gray-800 text-base md:text-lg leading-snug">${item.name}</h4>
+                            <span class="text-sultanYellow-gold text-xs"><i class="fa-solid fa-crown"></i></span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light mb-4 leading-relaxed line-clamp-2">${item.desc}</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${pricesHtml}
+                        </div>
+                        <button onclick="openOrderModal('${item.id}', '${containerId}')" class="w-full bg-sultanGreen-medium hover:bg-sultanGreen-dark text-white font-bold py-2 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-xs md:text-sm">
+                            <i class="fa-brands fa-whatsapp"></i> طلب سريع عبر واتساب
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemCard);
+            });
+        }
+
+        // Initialize and render all items on load
+        window.onload = function() {
+            renderItems("shawarmaItems", menuData.shawarma);
+            renderItems("westernItems", menuData.western);
+            renderItems("appetizerItems", menuData.appetizers);
+            renderItems("fateerItems", menuData.fateer);
+            renderItems("pizzaItalianItems", menuData.pizzaItalian);
+            renderItems("pizzaOrientalItems", menuData.pizzaOriental);
+            renderItems("grillItems", menuData.grills);
+            renderItems("calzoneItems", menuData.calzone);
+            renderItems("sweetItems", menuData.sweets);
+        }
+
+        // Live filtering through all items dynamically
+        function filterMenu() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const cards = document.querySelectorAll(".item-card-node");
+            
+            cards.forEach(card => {
+                const name = card.getAttribute("data-name").toLowerCase();
+                const desc = card.getAttribute("data-desc").toLowerCase();
+                
+                if (name.includes(query) || desc.includes(query)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+
+        // Modal State Variables
+        let activeItem = null;
+        let selectedSize = "";
+        let selectedPrice = 0;
+        let quantity = 1;
+
+        function openOrderModal(itemId, categoryKey) {
+            // Find appropriate item
+            let categoryList = [];
+            if (categoryKey.includes("shawarma")) categoryList = menuData.shawarma;
+            else if (categoryKey.includes("western")) categoryList = menuData.western;
+            else if (categoryKey.includes("appetizer")) categoryList = menuData.appetizers;
+            else if (categoryKey.includes("fateer")) categoryList = menuData.fateer;
+            else if (categoryKey.includes("pizzaItalian")) categoryList = menuData.pizzaItalian;
+            else if (categoryKey.includes("pizzaOriental")) categoryList = menuData.pizzaOriental;
+            else if (categoryKey.includes("grill")) categoryList = menuData.grills;
+            else if (categoryKey.includes("calzone")) categoryList = menuData.calzone;
+            else if (categoryKey.includes("sweet")) categoryList = menuData.sweets;
+
+            activeItem = categoryList.find(i => i.id === itemId);
+            if (!activeItem) return;
+
+            document.getElementById("modalItemName").innerText = activeItem.name;
+            document.getElementById("modalItemDesc").innerText = activeItem.desc;
+            
+            // Set up prices
+            const pricesListContainer = document.getElementById("modalPricesList");
+            pricesListContainer.innerHTML = "";
+            
+            const sizes = Object.keys(activeItem.prices);
+            selectedSize = sizes[0];
+            selectedPrice = activeItem.prices[selectedSize];
+            quantity = 1;
+            document.getElementById("modalQty").innerText = quantity;
+            document.getElementById("modalNotes").value = "";
+
+            sizes.forEach((size, idx) => {
+                const isChecked = idx === 0 ? "checked" : "";
+                const priceRow = document.createElement("label");
+                priceRow.className = "flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 cursor-pointer hover:bg-sultanGreen-light/30 transition-all";
+                priceRow.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <input type="radio" name="itemPriceRadio" value="${size}" ${isChecked} onchange="updateSelectedPrice('${size}', ${activeItem.prices[size]})" class="accent-sultanGreen-medium">
+                        <span class="text-sm font-semibold text-gray-700">${size}</span>
+                    </div>
+                    <span class="text-sm font-bold text-sultanGreen-medium">${activeItem.prices[size]} ج.م</span>
+                `;
+                pricesListContainer.appendChild(priceRow);
+            });
+
+            // Show Modal
+            document.getElementById("orderModal").classList.remove("hidden");
+        }
+
+        function updateSelectedPrice(size, price) {
+            selectedSize = size;
+            selectedPrice = price;
+        }
+
+        function changeQty(amount) {
+            quantity += amount;
+            if (quantity < 1) quantity = 1;
+            document.getElementById("modalQty").innerText = quantity;
+        }
+
+        function closeOrderModal() {
+            document.getElementById("orderModal").classList.add("hidden");
+            activeItem = null;
+        }
+
+        // Generate and redirect WhatsApp Order
+        function sendOrderToWhatsApp() {
+            if (!activeItem) return;
+            
+            const notes = document.getElementById("modalNotes").value.trim();
+            const totalPrice = selectedPrice * quantity;
+            
+            // Formulate WhatsApp order details starting strictly with user text requested
+            let message = `طلب جديد من فرع السلطان السوري\n\n`;
+            message += `*الصنف:* ${activeItem.name}\n`;
+            message += `*الحجم/النوع:* ${selectedSize}\n`;
+            message += `*الكمية:* ${quantity}\n`;
+            message += `*إجمالي السعر:* ${totalPrice} ج.م\n`;
+            
+            if (notes) {
+                message += `*ملاحظات خاصة:* ${notes}\n`;
+            }
+            
+            message += `\n_شكراً لكم، أرجو تأكيد الاستلام وبدء التجهيز!_`;
+            
+            // Construct absolute redirect link
+            const waNumber = "+201000575608";
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
+            
+            // Redirect
+            window.open(waUrl, "_blank");
+            closeOrderModal();
+        }
+
+
+        // CHAT BOT CONTROLLER
+        function toggleChatBot() {
+            const chatBox = document.getElementById("chatBotBox");
+            if (chatBox.classList.contains("hidden")) {
+                chatBox.classList.remove("hidden");
+            } else {
+                chatBox.classList.add("hidden");
+            }
+        }
+
+        function triggerChatAnswer(questionId) {
+            const chatMessages = document.getElementById("chatMessages");
+            let userQuestion = "";
+            let botReply = "";
+
+            switch (questionId) {
+                case 1:
+                    userQuestion = "⏰ ما هي مواعيد العمل وبدء الديلفري؟";
+                    botReply = "مواعيد العمل في صالة مطعم السلطان السوري تبدأ من الساعة 9:00 صباحاً حتى الساعة 5:00 فجراً يومياً ⏰.\nعلماً بأن خدمة الديلفري (التوصيل) تبدأ من الساعة 1:00 ظهراً لتصلك وجبتك الفاخرة ساخنة وطازجة!";
+                    break;
+                case 2:
+                    userQuestion = "📞 ما هي أرقام التواصل الهاتفي والدليفري؟";
+                    botReply = "يسعدنا تواصلكم الهاتفي والرد على استفساراتكم من خلال الرقم الموحد لفرع السلطان السوري:\n📞 *01147040428*";
+                    break;
+                case 3:
+                    userQuestion = "🌯 ما هو طبق أو سندوتش الشاورما المميز لديكم؟";
+                    botReply = "نوصي بشدة بـ *'شاورما السلطان'* الخارقة بحجمها الكبير وسعرها الممتاز (100 ج.م فقط)، أو *'فطيرة سوبر كرانشي'* المليئة بالموتزاريلا والبهجة السورية الأصيلة!";
+                    break;
+                case 4:
+                    userQuestion = "📍 هل توفرون خدمة التوصيل لجميع المناطق؟";
+                    botReply = "نعم يا فندم! نوفر خدمة ديلفري سريعة لأغلب المناطق المحيطة. كل ما عليك فعله هو الضغط على صنفك المفضل في المنيو وتأكيد الطلب لإرسال موقعك كابتن الديلفري فوراً عبر الواتساب.";
+                    break;
+            }
+
+            // Append User Question Card
+            const userMsgCard = document.createElement("div");
+            userMsgCard.className = "bg-sultanYellow-light text-gray-800 p-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed max-w-[80%] self-end font-semibold shadow-sm";
+            userMsgCard.innerText = userQuestion;
+            chatMessages.appendChild(userMsgCard);
+
+            // Append Typing Simulation
+            const typingCard = document.createElement("div");
+            typingCard.className = "bg-sultanGreen-light text-sultanGreen-dark border border-sultanGreen-medium/5 p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed max-w-[85%] self-start flex items-center gap-1.5";
+            typingCard.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sultanGreen-medium animate-bounce" style="animation-delay: 0.1s"></span><span class="w-1.5 h-1.5 rounded-full bg-sultanGreen-medium animate-bounce" style="animation-delay: 0.2s"></span><span class="w-1.5 h-1.5 rounded-full bg-sultanGreen-medium animate-bounce" style="animation-delay: 0.3s"></span>`;
+            chatMessages.appendChild(typingCard);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Trigger Real Bot Answer after mock delay
+            setTimeout(() => {
+                typingCard.remove();
+                const replyCard = document.createElement("div");
+                replyCard.className = "bg-sultanGreen-light text-sultanGreen-dark border border-sultanGreen-medium/5 p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed max-w-[85%] self-start whitespace-pre-line";
+                replyCard.innerText = botReply;
+                chatMessages.appendChild(replyCard);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 700);
+        }
+    </script>
+</body>
+</html>
